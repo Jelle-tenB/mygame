@@ -10,7 +10,7 @@
 #TODO: Add upgrades to the shop
     #TODO: show what upgrades do when you hover over them
         #Black box background with white text
-    #TODO: Add a way to see what upgrades you have purchased
+    #TODO: Add a way to see which upgrades you have purchased
     
     #TODO: Possible upgrades:
         #Jokers? (has no suit)

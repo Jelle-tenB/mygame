@@ -1,6 +1,32 @@
+import os
+import sys
+from pathlib import Path
+
 import pygame
 
 from deck import get_rank
+
+
+def resource_path(relative_path: str) -> str:
+    bundle_root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    return str(bundle_root / relative_path)
+
+
+def user_data_path(filename: str) -> Path:
+    if getattr(sys, "frozen", False):
+        data_dir = Path(os.environ.get("APPDATA", str(Path.home()))) / "MyGame"
+    else:
+        data_dir = Path(__file__).resolve().parent / "media"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir / filename
+
+
+def load_data_path(filename: str) -> Path:
+    path = user_data_path(filename)
+    if path.exists():
+        return path
+    return Path(resource_path(str(Path("media") / filename)))
+
 
 #add 10, remove 10
 card_costs = {
@@ -16,7 +42,7 @@ reroll_costs = {
                 }
 
 def loadImage(imgName: str) -> pygame.Surface:
-    img = pygame.image.load(imgName).convert()
+    img = pygame.image.load(resource_path(imgName)).convert()
     img.set_colorkey((0, 0, 0))
     return img
     

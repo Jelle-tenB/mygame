@@ -4,7 +4,7 @@ import random
 import pygame
 
 from deck import get_rank, get_suit
-from utils import card_costs, compare, getCardFront, getHalfCardFront
+from utils import card_costs, compare, getCardFront, getHalfCardFront, user_data_path
 
 
 def drawGame(self):
@@ -116,7 +116,7 @@ def handleGameClick(self, mouse_pos: list):
             self.times_cards_rerolled = 1
             self.times_upgrades_rerolled = 1
             #Save the game
-            with open("media/savegame.json", "w", encoding="utf-8") as file:
+            with open(user_data_path("savegame.json"), "w", encoding="utf-8") as file:
                 json.dump({
                     "saved": True,
                     "score": self.score,
@@ -154,5 +154,5 @@ def gameBetClick(self, bet: str):
     self.audio_card_place.play()
     self.score, self.streak = compare(self, bet)
     if len(self.deck.cards) - len(self.deck.played_cards) == 0 and self.highscore < self.score:
-        with open("media/highscore.json", "w", encoding="utf-8") as file:
+        with open(user_data_path("highscore.json"), "w", encoding="utf-8") as file:
             file.write(json.dumps({"highscore": self.score}))

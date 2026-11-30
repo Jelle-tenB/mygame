@@ -2,7 +2,7 @@ import json
 
 import pygame
 
-from utils import card_costs
+from utils import card_costs, load_data_path
 
 
 def drawStartMenu(self):
@@ -33,7 +33,7 @@ def handleStartMenuClick(self, mouse_pos: list):
 
     #Continue button
     if self.continue_button.collidepoint(mouse_x, mouse_y) and self.saved:
-        with open("media/savegame.json", "r", encoding="utf-8") as file:
+        with open(load_data_path("savegame.json"), "r", encoding="utf-8") as file:
             save_data = json.load(file)
             self.score = save_data["score"]
             self.deck.cards = save_data["deck"]
