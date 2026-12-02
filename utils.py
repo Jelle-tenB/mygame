@@ -6,6 +6,19 @@ import pygame
 
 from deck import get_rank
 
+#add 10, remove 10
+card_costs = {
+        'add' : 0,
+        'remove' : 0,
+        'times added' : 0,
+        'times removed' : 0,
+        }
+
+reroll_costs = {
+                'cards' : 0,
+                'upgrades' : 50,
+                }
+
 
 def resource_path(relative_path: str) -> str:
     bundle_root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -27,19 +40,6 @@ def load_data_path(filename: str) -> Path:
         return path
     return Path(resource_path(str(Path("media") / filename)))
 
-
-#add 10, remove 10
-card_costs = {
-        'add' : 10,
-        'remove' : 10,
-        'times added' : 0,
-        'times removed' : 0
-        }
-
-reroll_costs = {
-                'cards' : 0,
-                'upgrades' : 50,
-                }
 
 def loadImage(imgName: str) -> pygame.Surface:
     img = pygame.image.load(resource_path(imgName)).convert()
@@ -71,11 +71,10 @@ def getHalfCardFront(suit: int, rank: int) -> tuple:
 
 def getCosts(action: str) -> int:
     if action == "add":
-        return card_costs["add"] + card_costs["times added"] * 5
-    elif action == "remove":
-        return card_costs["remove"] + card_costs["times removed"] * 5
-    else:
-        raise ValueError("Invalid action. Must be 'add' or 'remove'.")
+        return int(card_costs["add"] / 2 * card_costs["times added"])
+    if action == "remove":
+        return int(card_costs["remove"] / 2 * card_costs["times removed"])
+    raise ValueError("Invalid action. Must be 'add' or 'remove'.")
 
 
 def compare(self, bet: str):

@@ -23,15 +23,19 @@ def drawShop(self):
     for i, card in enumerate(self.cards_to_remove):
         card_rect = pygame.Rect(10 + 50 * i, 30, 40, 60)
         self.remove_card_rects.append(card_rect)
-        if i == self.selected_remove_card:
-            pygame.draw.rect(self.display, (255, 220, 40), card_rect.inflate(4, 4), 2)
+        self.display.blit(
+            self.card_front,
+            dest=card_rect.topleft,
+            area=getCardFront(get_suit(card), get_rank(card)),
+        )
+
         if card in self.removed_cards:
-            self.display.blit(self.card_front, dest=card_rect.topleft, area=getCardFront(get_suit(card), get_rank(card)))
             overlay = pygame.Surface(card_rect.size, pygame.SRCALPHA)
             overlay.fill((128, 128, 128, 150))
             self.display.blit(overlay, card_rect.topleft)
-        else:
-            self.display.blit(self.card_front, dest=card_rect.topleft, area=getCardFront(get_suit(card), get_rank(card)))
+        if i == self.selected_remove_card:
+            pygame.draw.rect(self.display, (255, 220, 40), card_rect.inflate(4, 4), 2)
+
     self.display.blit(self.font.render('Select a card to remove from the deck', True, (1, 1, 1)), (5, 5))
     
     #Remove card button
@@ -50,15 +54,19 @@ def drawShop(self):
     for i, card in enumerate(self.cards_to_add):
         card_rect = pygame.Rect(10 + 50 * i, 170, 40, 60)
         self.add_card_rects.append(card_rect)
-        if i == self.selected_add_card:
-            pygame.draw.rect(self.display, (255, 220, 40), card_rect.inflate(4, 4), 2)
+        self.display.blit(
+            self.card_front,
+            dest=card_rect.topleft,
+            area=getCardFront(get_suit(card), get_rank(card)),
+        )
+
         if card in self.added_cards:
-            self.display.blit(self.card_front, dest=card_rect.topleft, area=getCardFront(get_suit(card), get_rank(card)))
             overlay = pygame.Surface(card_rect.size, pygame.SRCALPHA)
             overlay.fill((128, 128, 128, 150))
             self.display.blit(overlay, card_rect.topleft)
-        else:
-            self.display.blit(self.card_front, dest=card_rect.topleft, area=getCardFront(get_suit(card), get_rank(card)))
+        if i == self.selected_add_card:
+            pygame.draw.rect(self.display, (255, 220, 40), card_rect.inflate(4, 4), 2)
+
     self.display.blit(self.font.render('Select a card to add to the deck', True, (1, 1, 1)), (5, 145))
     
     #Add card button
@@ -118,7 +126,7 @@ def handleShopClick(self, mouse_pos: list):
     if self.add_button.collidepoint(mouse_x, mouse_y): #noqa
         if (self.selected_add_card is not None and
         self.score >= getCosts("add") and
-        len(self.deck.cards) <= 64):  # Ensure deck size doesn't exceed 64
+        len(self.deck.cards) < 64):  # Ensure deck size doesn't exceed 64
             card_to_add = self.cards_to_add[self.selected_add_card]
             if card_to_add not in self.added_cards:
                 self.added_cards.append(card_to_add)

@@ -3,9 +3,10 @@ import sys
 
 import pygame
 
-from deck import Deck, get_rank, get_suit
-from game import drawGame, handleGameClick
+from deck import get_rank, get_suit
+from game import PlayScreen
 from shop import drawShop, handleShopClick
+from session import GameSession
 from startmenu import drawStartMenu, handleStartMenuClick
 from utils import (
     getCardFront,
@@ -20,9 +21,9 @@ MUSIC_LOOP = resource_path("media/hypnotic_poison_loop.ogg")
 MUSIC_LOOP_EVENT = pygame.USEREVENT + 1
 
 #TODO before public release:
-    #TODO: Uncomment the playing of music.
-    #TODO: Check if the starting deck holds 52 cards.
-    #TODO: Set costs back, in utils.
+#TODO: Uncomment the playing of music.
+#TODO: Check if the starting deck holds 52 cards.
+#TODO: Set costs back, in utils.
 
 
 class Game:
@@ -45,13 +46,16 @@ class Game:
         self.font = pygame.font.SysFont('Helvetica', 15)
         self.small_font = pygame.font.SysFont('Helvetica', 10)
 
-        self.score = 0
-        self.streak = 0
+        # self.score = 0
+        # self.streak = 0
+        self.session = GameSession()
         
         self.width = self.display.get_width()
         self.height = self.display.get_height()
         self.screen_width = self.screen.get_width()
         self.screen_height = self.screen.get_height()
+
+        self.play_screen = PlayScreen(self.width, self.height)
         
         try:
             with open(load_data_path("highscore.json"), "r", encoding="utf-8") as file:
@@ -65,7 +69,7 @@ class Game:
         except FileNotFoundError:
             self.saved = False
 
-        self.deck = Deck()
+        # self.deck = Deck()
         self.deck.shuffle()
         self.new_card = self.deck.draw()
         
@@ -134,7 +138,7 @@ class Game:
             if self.play_state == "startmenu":
                 drawStartMenu(self)
             elif self.play_state == "play":
-                drawGame(self)
+                self.play_screen.draw(self)
             elif self.play_state == "shop":
                 drawShop(self)
             elif self.play_state == "deck":
@@ -152,9 +156,9 @@ class Game:
                 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if self.play_state == "startmenu":
-                        handleStartMenuClick(self,event.pos)
+                        handleStartMenuClick(self, event.pos)
                     elif self.play_state == "play":
-                        handleGameClick(self, event.pos)
+                        self.play_screen.handle_click(self, event.pos)
                     elif self.play_state == "shop":
                         handleShopClick(self, event.pos)
                     elif self.play_state == "deck":
@@ -165,5 +169,5 @@ class Game:
             pygame.display.update()  #Update the display
             self.clock.tick(30)  #Limit to 30 frames per second
 
-
-Game().run()
+if __name__ == "__main__":
+    Game().run()
