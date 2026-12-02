@@ -35,7 +35,7 @@ class Game:
         self.clock = pygame.time.Clock()
         self.running = True
         self.play_state = "startmenu"
-        self.old_card = False
+        # self.old_card = False
         self.selected_add_card = None
         self.selected_remove_card = None
         self.remove_card_rects = []
