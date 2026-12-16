@@ -1,5 +1,3 @@
-#TODO: Move all json loading to utils.py
-
 #TODO: Reroll shop options
     #Cards reroll works
 
@@ -7,7 +5,7 @@
 
 #TODO: Add a goal to reach each round.
 
-#TODO: Add upgrades to the shop
+#TODO: Add upgrades to the shop:
     #TODO: show what upgrades do when you hover over them
         #Black box background with white text
     #TODO: Add a way to see which upgrades you have purchased
