@@ -1,7 +1,7 @@
 import pygame
 
 from deck import get_rank, get_suit
-from utils import getCardFront, getHalfCardFront
+from utils import get_card_front, get_halfcard_front
 
 
 class PlayScreen:
@@ -30,78 +30,69 @@ class PlayScreen:
         for line, text in enumerate(rules):
             display.blit(
                 context.small_font.render(text, True, (1, 1, 1)),
-                (context.width / 4 + 50, context.height - 55 + line * 10),
-            )
+                (context.width / 4 + 50, context.height - 55 + line * 10))
 
         # Draw the old card underneath the new card.
         if session.old_card is not False:
             display.blit(
                 context.card_front,
                 dest=(context.width / 2 - 20, context.height / 4),
-                area=getHalfCardFront(
+                area=get_halfcard_front(
                     get_suit(session.old_card),
-                    get_rank(session.old_card),
-                ),
-            )
+                    get_rank(session.old_card)))
+        
         # Draw the new card on top of the old card.
         display.blit(
             context.card_front,
             dest=(context.width / 2 - 20, context.height / 4 + 15),
-            area=getCardFront(
+            area=get_card_front(
                 get_suit(session.new_card),
-                get_rank(session.new_card),
-            ),
-        )
+                get_rank(session.new_card)))
 
         # Higher button.
         self._draw_button(
             context, self.higher_button, (100, 255, 100), "Higher",
-            (context.width / 2 - 77, context.height / 2 + 65),
-        )
+            (context.width / 2 - 77, context.height / 2 + 65))
+        
         # Lower button.
         self._draw_button(
             context, self.lower_button, (255, 100, 100), "Lower",
-            (context.width / 2 - 20, context.height / 2 + 65),
-        )
+            (context.width / 2 - 20, context.height / 2 + 65))
+        
         # Same button.
         self._draw_button(
             context, self.same_button, (128, 50, 128), "Same",
-            (context.width / 2 + 35, context.height / 2 + 65),
-        )
+            (context.width / 2 + 35, context.height / 2 + 65))
 
         # Highscore display.
         display.blit(
             context.font.render(
                 f'Highscore: {session.highscore}',
                 True,
-                (1, 1, 1),
-            ),
-            (context.width / 2 - 63, 20),
-        )
+                (1, 1, 1)),
+            (context.width / 2 - 63, 20))
+        
         # Cards left display.
         display.blit(
             context.font.render(
                 f'Cards left: {session.cards_left}',
                 True,
-                (1, 1, 1),
-            ),
-            (context.width / 2 - 59, 40),
-        )
+                (1, 1, 1)),
+            (context.width / 2 - 59, 40))
+        
         # Score display.
         score_text = "69 nice" if session.score == 69 else session.score
         display.blit(
             context.font.render(f'Score: {score_text}', True, (1, 1, 1)),
-            (context.width / 2 - 35, 60),
-        )
+            (context.width / 2 - 35, 60))
+        
         # Streak display.
         display.blit(
             context.font.render(
                 f'Streak: {session.streak}',
                 True,
-                (1, 1, 1),
-            ),
-            (context.width / 2 - 38, 80),
-        )
+                (1, 1, 1)),
+            (context.width / 2 - 38, 80))
 
         # Display played cards from top left to bottom left.
         if session.deck.played_cards:
@@ -111,21 +102,19 @@ class PlayScreen:
         if session.cards_left == 0:
             self._draw_button(
                 context, self.next_button, (100, 100, 255), "Next",
-                (context.width / 2 - 17, context.height / 2 - 10),
-            )
+                (context.width / 2 - 17, context.height / 2 - 10))
+        
         # View Deck button.
         self._draw_button(
             context, self.view_deck_button, (255, 255, 100), "View Deck",
-            (context.width / 2 - 35, context.height / 2 + 110),
-        )
+            (context.width / 2 - 35, context.height / 2 + 110))
 
     @staticmethod
     def _draw_button(context, rect, color, label, label_position):
         pygame.draw.rect(context.display, color, rect)
         context.display.blit(
             context.font.render(label, True, (1, 1, 1)),
-            label_position,
-        )
+            label_position)
 
     @staticmethod
     def _draw_played_cards(context):
@@ -136,11 +125,10 @@ class PlayScreen:
             context.display.blit(
                 context.card_front,
                 dest=(x, y),
-                area=getHalfCardFront(
+                area=get_halfcard_front(
                     get_suit(card),
-                    get_rank(card),
-                ),
-            )
+                    get_rank(card)))
+        
         last_card = cards[-1]
         if len(cards) > 32:
             position = (40, len(cards) * 15 - 32 * 15 - 15)
@@ -149,11 +137,9 @@ class PlayScreen:
         context.display.blit(
             context.card_front,
             dest=position,
-            area=getCardFront(
+            area=get_card_front(
                 get_suit(last_card),
-                get_rank(last_card),
-            ),
-        )
+                get_rank(last_card)))
 
     def handle_event(self, event, context):
         if event.type != pygame.MOUSEBUTTONDOWN:

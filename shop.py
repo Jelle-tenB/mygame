@@ -1,7 +1,7 @@
 import pygame
 
 from deck import get_rank, get_suit
-from utils import getCardFront
+from utils import get_card_front
 
 
 class ShopScreen:
@@ -13,11 +13,9 @@ class ShopScreen:
         self.reroll_cards_button = pygame.Rect(80, 290, 50, 50)
         center_x = width / 2
         self.view_deck_button = pygame.Rect(
-            center_x - 40, height - 120, 80, 30,
-        )
+            center_x - 40, height - 120, 80, 30)
         self.next_button = pygame.Rect(
-            center_x - 25, height - 75, 50, 50,
-        )
+            center_x - 25, height - 75, 50, 50)
 
     def draw(self, context):
         session = context.session
@@ -121,13 +119,11 @@ class ShopScreen:
 
         # Reroll cards button.
         reroll_cost = (
-            session.REROLL_COSTS["cards"] * session.times_cards_rerolled
-        )
+            session.REROLL_COSTS["cards"] * session.times_cards_rerolled)
         reroll_color = (
             (100, 100, 100)
             if reroll_cost > session.score
-            else (100, 100, 255)
-        )
+            else (100, 100, 255))
         pygame.draw.rect(display, reroll_color, self.reroll_cards_button)
         display.blit(
             context.font.render('Reroll:', True, (1, 1, 1)),
@@ -155,16 +151,14 @@ class ShopScreen:
         pygame.draw.rect(display, (100, 100, 255), self.next_button)
         display.blit(
             context.font.render('Next', True, (1, 1, 1)),
-            (context.width / 2 - 17, context.height - 60),
-        )
+            (context.width / 2 - 17, context.height - 60))
 
     @staticmethod
     def _draw_card(context, card, rect):
         context.display.blit(
             context.card_front,
             dest=rect.topleft,
-            area=getCardFront(get_suit(card), get_rank(card)),
-        )
+            area=get_card_front(get_suit(card), get_rank(card)))
 
     @staticmethod
     def _draw_overlay(display, rect):

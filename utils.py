@@ -26,13 +26,13 @@ def load_data_path(filename: str) -> Path:
     return Path(resource_path(str(Path("media") / filename)))
 
 
-def loadImage(imgName: str) -> pygame.Surface:
+def load_image(imgName: str) -> pygame.Surface:
     img = pygame.image.load(resource_path(imgName)).convert()
     img.set_colorkey((0, 0, 0))
     return img
 
 
-def getCardFront(suit: int, rank: int) -> tuple:
+def get_card_front(suit: int, rank: int) -> tuple:
     """
     Suits: 0 = Diamonds, 1 = Clubs, 2 = Hearts, 3 = Spades,
     Ranks: 0 = Ace, 1 = 2, ..., 11 = Queen, 12 = King
@@ -43,7 +43,7 @@ def getCardFront(suit: int, rank: int) -> tuple:
     return (left, top, 40, 60)
 
 
-def getHalfCardFront(suit: int, rank: int) -> tuple:
+def get_halfcard_front(suit: int, rank: int) -> tuple:
     """
     Suits: 0 = Diamonds, 1 = Clubs, 2 = Hearts, 3 = Spades,
     Ranks: 0 = Ace, 1 = 2, ..., 11 = Queen, 12 = King

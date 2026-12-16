@@ -6,7 +6,7 @@ from game import PlayScreen
 from session import GameSession
 from shop import ShopScreen
 from startmenu import StartMenuScreen
-from utils import loadImage, resource_path
+from utils import load_image, resource_path
 
 MUSIC_INTRO = resource_path("media/hypnotic_poison_full.ogg")
 MUSIC_LOOP = resource_path("media/hypnotic_poison_loop.ogg")
@@ -27,22 +27,18 @@ class Game:
         session = GameSession()
         font = pygame.font.SysFont("Helvetica", 15)
         small_font = pygame.font.SysFont("Helvetica", 10)
-        card_front = loadImage("media/deck_classic_light_4color_1.png")
+        card_front = load_image("media/deck_classic_light_4color_1.png")
         background = pygame.transform.smoothscale(
-            loadImage("media/background.png"),
-            display.get_size(),
-        )
+            load_image("media/background.png"),
+            display.get_size())
         audio_card_place = pygame.mixer.Sound(
-            resource_path("media/short-card-place-1.ogg"),
-        )
+            resource_path("media/short-card-place-1.ogg"))
         audio_card_place.set_volume(0.3)
         audio_shuffle = pygame.mixer.Sound(
-            resource_path("media/short-card-fan-1.ogg"),
-        )
+            resource_path("media/short-card-fan-1.ogg"))
         audio_shuffle.set_volume(0.4)
         audio_chip = pygame.mixer.Sound(
-            resource_path("media/short-chips-handle-1.ogg"),
-        )
+            resource_path("media/short-chips-handle-1.ogg"))
         audio_chip.set_volume(0.4)
 
         self.context = GameContext(
@@ -59,8 +55,7 @@ class Game:
         )
         self.screens = {
             "startmenu": StartMenuScreen(
-                self.context.width, self.context.height,
-            ),
+                self.context.width, self.context.height),
             "play": PlayScreen(self.context.width, self.context.height),
             "shop": ShopScreen(self.context.width, self.context.height),
             "deck": DeckScreen(self.context.width, self.context.height),
@@ -98,10 +93,9 @@ class Game:
             self.screen.blit(
                 pygame.transform.scale(
                     self.context.display,
-                    self.screen.get_size(),
-                ),
-                (0, 0),
-            )
+                    self.screen.get_size()),
+                (0, 0))
+            
             # Update the display.
             pygame.display.update()
             # Limit to 30 frames per second.
