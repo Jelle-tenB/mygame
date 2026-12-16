@@ -12,9 +12,7 @@ class PlayScreen:
         self.lower_button = pygame.Rect(center_x - 25, center_y + 50, 50, 50)
         self.same_button = pygame.Rect(center_x + 30, center_y + 50, 50, 50)
         self.next_button = pygame.Rect(center_x - 25, center_y - 25, 50, 50)
-        self.view_deck_button = pygame.Rect(
-            center_x - 40, center_y + 105, 80, 30,
-        )
+        self.view_deck_button = pygame.Rect(center_x - 40, center_y + 105, 80, 30)
 
     def draw(self, context):
         session = context.session
@@ -72,12 +70,9 @@ class PlayScreen:
         )
 
         # Highscore display.
-        highscore_text = session.highscore
-        if session.highscore == 69:
-            highscore_text = "69 nice"
         display.blit(
             context.font.render(
-                f'Highscore: {highscore_text}',
+                f'Highscore: {session.highscore}',
                 True,
                 (1, 1, 1),
             ),
